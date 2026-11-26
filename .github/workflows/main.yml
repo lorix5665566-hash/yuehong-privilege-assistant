@@ -27,11 +27,12 @@ jobs:
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses
           $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "ndk;27.3.13750724"
 
-      - name: Create .cmd symlinks for Linux NDK compatibility
+      - name: Create .cmd and .exe symlinks for Linux NDK compatibility
         run: |
           NDK_BIN="$ANDROID_HOME/ndk/27.3.13750724/toolchains/llvm/prebuilt/linux-x86_64/bin"
           for file in "$NDK_BIN"/*; do
             ln -sf "$file" "${file}.cmd"
+            ln -sf "$file" "${file}.exe"
           done
 
       - name: Grant execute permission for gradlew
