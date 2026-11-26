@@ -22,8 +22,17 @@ jobs:
       - name: Install Rust Android targets
         run: rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android
 
-      - name: Accept Android SDK Licenses
-        run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses
+      - name: Accept Android SDK Licenses & Install NDK 27
+        run: |
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses
+          $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "ndk;27.3.13750724"
+
+      - name: Create .cmd symlinks for Linux NDK compatibility
+        run: |
+          NDK_BIN="$ANDROID_HOME/ndk/27.3.13750724/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          for file in "$NDK_BIN"/*; do
+            ln -sf "$file" "${file}.cmd"
+          done
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
@@ -36,3 +45,4 @@ jobs:
         with:
           name: all-debug-apks
           path: "**/build/outputs/apk/debug/*.apk"
+          
